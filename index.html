@@ -3,305 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Fikri Ardiansyah — IT Helpdesk Support</title>
-<meta name="description" content="Fikri Ardiansyah — IT Helpdesk Support portfolio. Network troubleshooting, system maintenance, and user support." />
+<title>Fikri Ardiansyah | IT Infrastructure &amp; Networking</title>
+<meta name="description" content="Portfolio of Fikri Ardiansyah. IT infrastructure monitoring, networking, automation, and technical support." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --radius-sm: 10px;
-    --radius-md: 16px;
-    --radius-lg: 22px;
-    --radius-pill: 999px;
-    --maxw: 780px;
-    --ease: cubic-bezier(.4,0,.2,1);
-  }
-
-  [data-theme="dark"]{
-    --bg: #0a1413;
-    --bg-2: #0c1917;
-    --panel: #0f1e1c;
-    --panel-border: rgba(255,255,255,.07);
-    --ink: #eef6f3;
-    --ink-soft: #a9beb9;
-    --ink-faint: #6d8781;
-    --accent: #3ddc97;
-    --accent-2: #22c3d6;
-    --accent-ink: #05231a;
-    --chip-a-bg: rgba(61,220,151,.12); --chip-a-fg:#5fe8ac; --chip-a-bd: rgba(61,220,151,.28);
-    --chip-b-bg: rgba(34,195,214,.12); --chip-b-fg:#5fd7e6; --chip-b-bd: rgba(34,195,214,.28);
-    --chip-c-bg: rgba(167,139,250,.14); --chip-c-fg:#c3b1fb; --chip-c-bd: rgba(167,139,250,.3);
-    --dot: rgba(255,255,255,.05);
-    --glow: radial-gradient(600px circle at 15% -10%, rgba(61,220,151,.10), transparent 60%);
-    --shadow-panel: 0 1px 0 rgba(255,255,255,.03) inset, 0 20px 40px -24px rgba(0,0,0,.55);
-  }
-  [data-theme="light"]{
-    --bg: #f5faf8;
-    --bg-2: #eef6f2;
-    --panel: #ffffff;
-    --panel-border: rgba(15,45,38,.08);
-    --ink: #12241f;
-    --ink-soft: #4c6660;
-    --ink-faint: #82988f;
-    --accent: #0f9d70;
-    --accent-2: #0e8fa6;
-    --accent-ink: #f2fbf7;
-    --chip-a-bg: rgba(15,157,112,.09); --chip-a-fg:#0d8a63; --chip-a-bd: rgba(15,157,112,.22);
-    --chip-b-bg: rgba(14,143,166,.09); --chip-b-fg:#0c7c92; --chip-b-bd: rgba(14,143,166,.22);
-    --chip-c-bg: rgba(124,58,237,.08); --chip-c-fg:#7c3aed; --chip-c-bd: rgba(124,58,237,.2);
-    --dot: rgba(15,45,38,.06);
-    --glow: radial-gradient(600px circle at 15% -10%, rgba(15,157,112,.07), transparent 60%);
-    --shadow-panel: 0 1px 0 rgba(255,255,255,.6) inset, 0 20px 40px -28px rgba(20,50,42,.18);
-  }
-
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:
-      var(--glow),
-      radial-gradient(var(--dot) 1px, transparent 1px) 0 0/22px 22px,
-      var(--bg);
-    color:var(--ink);
-    font-family:'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size:16px;
-    line-height:1.65;
-    transition:background-color .3s var(--ease), color .3s var(--ease);
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{margin:0; color:var(--ink); letter-spacing:-0.015em; font-weight:700;}
-  a{color:inherit;}
-  .mono{font-family:'JetBrains Mono', monospace;}
-  ::selection{background:var(--accent);color:var(--accent-ink);}
-
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
-  }
-
-  .gradient-text{
-    background:linear-gradient(90deg, var(--accent), var(--accent-2));
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-
-  /* ---------- header ---------- */
-  .console{
-    position:sticky; top:16px; z-index:50;
-    max-width:var(--maxw); margin:16px auto 0; padding:0 20px;
-  }
-  .console-inner{
-    display:flex; align-items:center; justify-content:space-between; gap:12px;
-    padding:10px 10px 10px 18px;
-    background:color-mix(in srgb, var(--panel) 82%, transparent);
-    border:1px solid var(--panel-border);
-    border-radius:var(--radius-pill);
-    backdrop-filter:blur(14px);
-    box-shadow:var(--shadow-panel);
-  }
-  .brand{display:flex; align-items:center; gap:9px; font-weight:700; font-size:15px;}
-  .dot{width:7px;height:7px;border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); flex-shrink:0;}
-  .console-nav{display:flex; gap:22px; font-size:14px; color:var(--ink-soft); font-weight:500;}
-  .console-nav a{text-decoration:none; transition:color .2s;}
-  .console-nav a:hover{color:var(--ink);}
-  .console-controls{display:flex; align-items:center; gap:6px;}
-  .toggle-btn{
-    font-family:inherit; font-size:13px; font-weight:600;
-    background:var(--bg-2); color:var(--ink-soft);
-    border:1px solid var(--panel-border);
-    border-radius:var(--radius-pill);
-    padding:8px 14px;
-    cursor:pointer;
-    transition:border-color .2s, color .2s, background .2s;
-  }
-  .toggle-btn:hover{color:var(--ink);}
-  .toggle-btn[aria-pressed="true"]{color:var(--accent-ink); background:var(--accent); border-color:var(--accent);}
-  @media (max-width: 640px){ .console-nav{display:none;} }
-
-  /* ---------- switch toggles ---------- */
-  .switch{
-    display:inline-flex; align-items:center; gap:7px;
-    background:none; border:none; padding:6px 8px; cursor:pointer;
-    font-family:inherit;
-  }
-  .switch-label{font-size:12px; font-weight:700; color:var(--ink-faint); transition:color .2s;}
-  .switch-track{
-    position:relative; width:38px; height:22px; border-radius:var(--radius-pill);
-    background:var(--bg-2); border:1px solid var(--panel-border);
-    transition:background .25s var(--ease), border-color .25s var(--ease);
-    flex-shrink:0;
-  }
-  .switch-thumb{
-    position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%;
-    background:var(--ink-faint);
-    transition:transform .25s var(--ease), background .25s var(--ease);
-  }
-  .switch[aria-checked="true"] .switch-track{background:linear-gradient(90deg, var(--accent), var(--accent-2)); border-color:transparent;}
-  .switch[aria-checked="true"] .switch-thumb{transform:translateX(16px); background:var(--accent-ink);}
-  .switch[aria-checked="true"] .switch-label.on{color:var(--ink);}
-  .switch[aria-checked="false"] .switch-label.off{color:var(--ink);}
-  .switch svg{display:block;}
-
-  /* ---------- layout ---------- */
-  main{max-width:var(--maxw); margin:0 auto; padding:0 20px;}
-  section{padding:64px 0; scroll-margin-top:90px;}
-  .eyebrow{
-    display:inline-block;
-    font-size:13px; font-weight:600; color:var(--accent);
-    background:var(--chip-a-bg); border:1px solid var(--chip-a-bd);
-    padding:5px 14px; border-radius:var(--radius-pill);
-    margin:0 0 16px;
-  }
-  h2{font-size:26px; margin-bottom:30px;}
-  .panel{
-    background:var(--panel); border:1px solid var(--panel-border);
-    border-radius:var(--radius-lg); box-shadow:var(--shadow-panel);
-    padding:36px;
-  }
-  @media (max-width:600px){ .panel{padding:24px;} }
-
-  /* ---------- hero ---------- */
-  .hero{padding-top:76px; text-align:left;}
-  .hero-badge{
-    display:inline-flex; align-items:center; gap:8px;
-    font-size:13px; font-weight:600; color:var(--ink-soft);
-    background:var(--panel); border:1px solid var(--panel-border);
-    border-radius:var(--radius-pill); padding:7px 16px 7px 12px;
-    margin-bottom:26px;
-  }
-  .hero h1{font-size:50px; line-height:1.08; margin-bottom:12px;}
-  .hero-role{font-size:17px; font-weight:600; margin:0 0 18px;}
-  .hero-role .gradient-text{font-weight:700;}
-  .hero-sub{color:var(--ink-soft); font-size:17px; max-width:56ch; margin:0 0 34px;}
-  .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:44px;}
-  .btn{
-    font-family:inherit; font-size:14.5px; font-weight:600;
-    text-decoration:none; padding:13px 22px;
-    border-radius:var(--radius-pill);
-    border:1px solid var(--panel-border);
-    transition:transform .2s var(--ease), box-shadow .2s var(--ease), opacity .2s;
-    display:inline-block;
-  }
-  .btn-primary{background:linear-gradient(90deg, var(--accent), var(--accent-2)); color:var(--accent-ink); border:none;}
-  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 24px -10px color-mix(in srgb, var(--accent) 50%, transparent);}
-  .btn-secondary{color:var(--ink); background:var(--panel);}
-  .btn-secondary:hover{transform:translateY(-2px);}
-
-  .focus-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(160px,1fr)); gap:14px;}
-  .focus-card{
-    background:var(--panel); border:1px solid var(--panel-border);
-    border-radius:var(--radius-md); padding:20px; box-shadow:var(--shadow-panel);
-  }
-  .focus-card .label{font-weight:700; font-size:16px; margin-bottom:4px;}
-  .focus-card .sub{font-size:13.5px; color:var(--ink-faint);}
-  .focus-card.a .label{color:var(--chip-a-fg);}
-  .focus-card.b .label{color:var(--chip-b-fg);}
-  .focus-card.c .label{color:var(--chip-c-fg);}
-  .focus-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
-  .focus-tags span{
-    font-size:11.5px; font-weight:600;
-    padding:4px 9px; border-radius:var(--radius-pill);
-    background:var(--chip-c-bg); color:var(--chip-c-fg); border:1px solid var(--chip-c-bd);
-  }
-
-  /* ---------- about ---------- */
-  #about p{color:var(--ink-soft); max-width:64ch; font-size:16px;}
-
-  /* ---------- education ---------- */
-  .edu-item{display:flex; gap:18px; padding:18px 0; border-top:1px solid var(--panel-border);}
-  .edu-item:first-of-type{border-top:none; padding-top:0;}
-  .edu-year{
-    font-size:13px; font-weight:600; color:var(--ink-faint);
-    background:var(--bg-2); border-radius:var(--radius-pill);
-    padding:5px 12px; height:fit-content; white-space:nowrap;
-  }
-  .edu-school{font-weight:700; margin-bottom:3px; font-size:16px;}
-  .edu-program{color:var(--ink-soft); font-size:14.5px;}
-
-  /* ---------- certifications ---------- */
-  .cert-list{display:flex; flex-direction:column; gap:12px;}
-  .cert-item{
-    background:var(--bg-2); border:1px solid var(--panel-border);
-    border-radius:var(--radius-md);
-    padding:16px 20px;
-    display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
-  }
-  .cert-name{font-weight:700; margin-bottom:2px;}
-  .cert-issuer{color:var(--ink-soft); font-size:14px;}
-  .cert-year{
-    font-size:13px; font-weight:600; color:var(--accent);
-    background:var(--chip-a-bg); border-radius:var(--radius-pill); padding:5px 12px;
-  }
-
-  /* ---------- experience timeline ---------- */
-  .timeline{position:relative; padding-left:26px;}
-  .timeline::before{
-    content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
-    background:linear-gradient(var(--accent), var(--accent-2));
-    opacity:.35; border-radius:2px;
-  }
-  .tl-item{position:relative; padding-bottom:34px;}
-  .tl-item:last-child{padding-bottom:0;}
-  .tl-item::before{
-    content:""; position:absolute; left:-26px; top:5px;
-    width:11px; height:11px; border-radius:50%;
-    background:var(--bg); border:2px solid var(--accent);
-  }
-  .tl-date{font-size:13px; font-weight:600; color:var(--accent); margin-bottom:6px;}
-  .tl-role{font-weight:700; font-size:17px; margin-bottom:2px;}
-  .tl-company{color:var(--ink-soft); font-size:14.5px; margin-bottom:10px;}
-  .tl-desc{color:var(--ink-soft); font-size:15px; margin:0; max-width:58ch;}
-
-  /* ---------- skills chips ---------- */
-  .skills-group{margin-bottom:26px;}
-  .skills-group:last-child{margin-bottom:0;}
-  .skills-group h3{font-size:14px; font-weight:700; color:var(--ink-faint); margin-bottom:12px;}
-  .chip-row{display:flex; flex-wrap:wrap; gap:9px;}
-  .chip{
-    font-size:14px; font-weight:500;
-    padding:8px 15px; border-radius:var(--radius-pill);
-    background:var(--chip-a-bg); color:var(--chip-a-fg); border:1px solid var(--chip-a-bd);
-  }
-  .skills-group.tools .chip{background:var(--chip-b-bg); color:var(--chip-b-fg); border-color:var(--chip-b-bd);}
-  .skills-group.soft .chip{background:var(--chip-c-bg); color:var(--chip-c-fg); border-color:var(--chip-c-bd);}
-  .chip a{text-decoration:none; color:inherit;}
-
-  /* ---------- contact ---------- */
-  .contact-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:14px; margin-top:26px;}
-  .contact-card{
-    background:var(--bg-2); border:1px solid var(--panel-border);
-    border-radius:var(--radius-md); padding:18px 20px;
-    text-decoration:none; color:var(--ink);
-    display:flex; flex-direction:column; gap:16px;
-    transition:transform .2s var(--ease), border-color .2s;
-  }
-  .contact-card:hover{transform:translateY(-3px); border-color:var(--accent);}
-  .cc-top{display:flex; align-items:flex-start; gap:12px;}
-  .cc-icon{
-    width:38px; height:38px; border-radius:11px; flex-shrink:0;
-    display:flex; align-items:center; justify-content:center; color:#fff;
-  }
-  .cc-icon.email{background:linear-gradient(135deg,#f45c43,#eb3349);}
-  .cc-icon.whatsapp{background:#25d366;}
-  .cc-icon.linkedin{background:#0a66c2;}
-  .cc-titles{flex:1; min-width:0;}
-  .cc-title{font-weight:700; font-size:15px;}
-  .cc-subtitle{font-size:12.5px; color:var(--ink-faint); margin-top:1px;}
-  .cc-arrow{color:var(--ink-faint); flex-shrink:0; margin-top:2px;}
-  .cc-bottom{display:flex; align-items:center; justify-content:space-between; gap:10px;}
-  .cc-value{font-size:14px; font-weight:500; color:var(--ink-soft); word-break:break-word;}
-  .cc-btn{
-    font-size:12.5px; font-weight:600; color:var(--ink-soft);
-    background:var(--panel); border:1px solid var(--panel-border);
-    border-radius:var(--radius-pill); padding:6px 13px; white-space:nowrap;
-  }
-
-  footer.foot{
-    max-width:var(--maxw); margin:0 auto; padding:32px 20px 48px;
-    font-size:13px; color:var(--ink-faint);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
-  }
-</style>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 
@@ -344,8 +51,8 @@
       <span data-i18n="hero.badge">Available for new roles</span>
     </div>
     <h1>Hi, I'm <span class="gradient-text">Fikri</span></h1>
-    <p class="hero-role" data-i18n="hero.role">IT Server | Network | Helpdesk Support</p>
-    <p class="hero-sub" data-i18n="hero.sub">IT Helpdesk Support skilled in technical troubleshooting, system maintenance, and user assistance. Experienced in fast-paced environments with a focus on efficiency and end-user satisfaction. Skilled in managing and maintaining network infrastructure, as well as providing the much-needed technical support for the company.</p>
+    <p class="hero-role" data-i18n="hero.role">IT Infrastructure, Networking &amp; Support</p>
+    <p class="hero-sub" data-i18n="hero.sub">I support office and warehouse IT, troubleshoot network and device issues, and automate routine tasks. My work covers infrastructure monitoring, endpoint support, and network administration.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#experience" data-i18n="hero.cta1">View experience</a>
       <a class="btn btn-secondary" href="#contact" data-i18n="hero.cta2">Get in touch</a>
@@ -354,15 +61,15 @@
     <div class="focus-grid">
       <div class="focus-card a">
         <div class="label" data-i18n="focus.a.label">Networking</div>
-        <div class="sub" data-i18n="focus.a.sub">Routing, switching & monitoring</div>
+        <div class="sub" data-i18n="focus.a.sub">Routing, switching &amp; monitoring</div>
       </div>
       <div class="focus-card b">
         <div class="label" data-i18n="focus.b.label">IT Support</div>
-        <div class="sub" data-i18n="focus.b.sub">Helpdesk & system maintenance</div>
+        <div class="sub" data-i18n="focus.b.sub">Helpdesk &amp; system maintenance</div>
       </div>
       <div class="focus-card c">
         <div class="label" data-i18n="focus.c.label">Automation</div>
-        <div class="sub" data-i18n="focus.c.sub">Ansible & scripted backups</div>
+        <div class="sub" data-i18n="focus.c.sub">Ansible &amp; scripted backups</div>
         <div class="focus-tags">
           <span>Python</span><span>Batch</span><span>PowerShell</span><span>Ansible</span><span>Lua</span>
         </div>
@@ -373,7 +80,7 @@
   <section id="about" class="panel">
     <span class="eyebrow" data-i18n="about.eyebrow">Profile</span>
     <h2 data-i18n="about.title">About</h2>
-    <p data-i18n="about.body">With experience across industries — from real estate to e-commerce logistics — I bring a technical foundation built over three years studying Computer and Network Engineering at vocational school, followed by a degree in Information Technology. I hold certifications as a Linux Administrator, Junior Network Administrator, and IT Support, reflecting my ability to manage and maintain network infrastructure and deliver the technical support companies need.</p>
+    <p data-i18n="about.body">I work in IT infrastructure and support, with experience at Jababeka and Shopee warehouse operations. I studied Computer and Network Engineering at vocational school and completed a diploma in Informatics Management at Politeknik Negeri Malang. I enjoy solving practical IT problems and building automation that makes daily operations easier.</p>
   </section>
 
   <section id="education">
@@ -381,17 +88,17 @@
     <h2 data-i18n="edu.title">Education</h2>
     <div class="panel">
       <div class="edu-item">
-        <div class="edu-year mono">2019–2021</div>
+        <div class="edu-year mono">2019 to 2021</div>
         <div>
           <div class="edu-school">SMK Negeri 1 Kediri</div>
           <div class="edu-program" data-i18n="edu.smk">Computer and Network Engineering</div>
         </div>
       </div>
       <div class="edu-item">
-        <div class="edu-year mono">2021–2024</div>
+        <div class="edu-year mono">2021 to 2024</div>
         <div>
           <div class="edu-school">Politeknik Negeri Malang</div>
-          <div class="edu-program" data-i18n="edu.poltek">Information Technology — Informatics Management program</div>
+          <div class="edu-program" data-i18n="edu.poltek">Diploma in Informatics Management</div>
         </div>
       </div>
     </div>
@@ -400,28 +107,27 @@
   <section id="certifications">
     <span class="eyebrow" data-i18n="cert.eyebrow">Credentials</span>
     <h2 data-i18n="cert.title">Certifications</h2>
+    <p class="section-note" data-i18n="cert.note">Select a certificate to view the document in a new tab.</p>
     <div class="cert-list">
-      <div class="cert-item">
+      <a class="cert-item" href="https://drive.google.com/file/d/1in2GJXoSKn_FUNLGBPJ7LlqdO_b3Jjbo/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="cert-name">Linux System Administrator</div>
           <div class="cert-issuer"><span data-i18n="cert.by">Certified by</span> PT Boer Technology</div>
         </div>
-        <div class="cert-year mono">2024</div>
-      </div>
-      <div class="cert-item">
+        <div class="cert-meta"><span class="cert-year mono">2024</span><span class="cert-action"><span data-i18n="cert.view">View certificate</span> <span aria-hidden="true">↗</span></span></div></a>
+      <a class="cert-item" href="https://drive.google.com/file/d/1iztvp14g2RzuNttNXg2sJjvWp_HL9whK/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="cert-name">Junior Network Administrator</div>
           <div class="cert-issuer"><span data-i18n="cert.by">Certified by</span> BNSP Republik Indonesia</div>
         </div>
-        <div class="cert-year mono">2023</div>
-      </div>
-      <div class="cert-item">
+        <div class="cert-meta"><span class="cert-year mono">2023</span><span class="cert-action"><span data-i18n="cert.view">View certificate</span> <span aria-hidden="true">↗</span></span></div></a>
+      <a class="cert-item" href="https://drive.google.com/file/d/1lRPN7goAqIjPjSCIUg9LNyOm7a65GiTd/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="cert-name">NSE 3 Network Security Associate</div>
           <div class="cert-issuer"><span data-i18n="cert.by">Certified by</span> Fortinet NSE Certification Program</div>
         </div>
-        <div class="cert-year mono">2023</div>
-      </div>
+        <div class="cert-meta"><span class="cert-year mono">2023</span><span class="cert-action"><span data-i18n="cert.view">View certificate</span> <span aria-hidden="true">↗</span></span></div></a>
+      <a class="cert-item" href="https://drive.google.com/file/d/1dwKgLanRr6qarPIRgHkscmMUbziLhWnz/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><div><div class="cert-name">TOEIC</div><div class="cert-issuer">Score: 765</div></div><div class="cert-meta"><span class="cert-action"><span data-i18n="cert.view">View certificate</span> <span aria-hidden="true">↗</span></span></div></a>
     </div>
   </section>
 
@@ -431,34 +137,34 @@
     <div class="panel">
       <div class="timeline">
         <div class="tl-item">
-          <div class="tl-date"><span data-i18n="exp.jan2026">Jan 2026</span> — <span data-i18n="exp.now">Now</span></div>
+          <div class="tl-date"><span data-i18n="exp.jan2026">Jan 2026</span> · <span data-i18n="exp.now">Now</span></div>
           <div class="tl-role" data-i18n="exp.jababeka2Role">IT Server and Network</div>
           <div class="tl-company">PT Jababeka Tbk</div>
-          <p class="tl-desc" data-i18n="exp.jababeka2">Implementing Ntopng for network traffic monitoring and packet inspection, configuring switch port SPAN across multiple VLANs, and integrating a ClickHouse database for monitoring, alerting, and performance tuning.</p>
+          <p class="tl-desc" data-i18n="exp.jababeka2">Monitor network traffic with ntopng, configure SPAN ports across VLANs, and use ClickHouse to analyse flow data. Set up alerts and tune the monitoring system to support daily infrastructure operations.</p>
         </div>
         <div class="tl-item">
-          <div class="tl-date">Oct 2024 — Dec 2025</div>
+          <div class="tl-date">Oct 2024 · Dec 2025</div>
           <div class="tl-role">IT Support</div>
           <div class="tl-company">PT Shopee International Indonesia</div>
-          <p class="tl-desc" data-i18n="exp.shopee">Responsible for installation, backup, and recovery of Windows images on company laptops, managing IT tickets, transferring IT assets, and troubleshooting printers (including thermal). Handled remote troubleshooting via BeyondTrust (Bomgar) and monitored network performance with Grafana and Cisco Meraki to support Shopee and Shopee Express warehouse operations across Indonesia.</p>
+          <p class="tl-desc" data-i18n="exp.shopee">Installed and restored Windows images, managed IT tickets and asset transfers, and resolved laptop and printer issues. Provided remote support through BeyondTrust and monitored warehouse networks with Grafana and Cisco Meraki.</p>
         </div>
         <div class="tl-item">
-          <div class="tl-date">Feb 2024 — Jul 2024</div>
+          <div class="tl-date">Feb 2024 · Jul 2024</div>
           <div class="tl-role" data-i18n="exp.jababekaRole">IT Helpdesk Support &amp; Internet Monitoring Support</div>
           <div class="tl-company">PT Jababeka Tbk</div>
-          <p class="tl-desc" data-i18n="exp.jababeka">Monitored internet usage with PRTG and produced traffic reports. Configured Mikrotik routers and automated hardening with Ansible on Ubuntu servers. Developed automated backup scheduling using Ansible and cronjob.</p>
+          <p class="tl-desc" data-i18n="exp.jababeka">Monitored internet usage with PRTG and prepared traffic reports. Configured MikroTik routers, automated security hardening with Ansible, and scheduled backups on Ubuntu using cron.</p>
         </div>
         <div class="tl-item">
-          <div class="tl-date">Jul 2022 — Aug 2024</div>
+          <div class="tl-date">Jul 2022 · Aug 2024</div>
           <div class="tl-role" data-i18n="exp.dosenRole">Assistant English Lecturer</div>
           <div class="tl-company">Politeknik Negeri Malang</div>
-          <p class="tl-desc" data-i18n="exp.dosen">Assessed and managed assignments and midterm evaluations, and conducted student performance evaluations.</p>
+          <p class="tl-desc" data-i18n="exp.dosen">Supported the lecturer by reviewing assignments, recording midterm results, and evaluating student performance.</p>
         </div>
         <div class="tl-item">
-          <div class="tl-date">Jun 2022 — Dec 2023</div>
+          <div class="tl-date">Jun 2022 · Dec 2023</div>
           <div class="tl-role" data-i18n="exp.provRole">Provisioning</div>
           <div class="tl-company">PT Sumber Data Indonesia</div>
-          <p class="tl-desc" data-i18n="exp.prov">Configured and set up switches on servers, performed Cat 6 UTP cable crimping, and carried out access point installations.</p>
+          <p class="tl-desc" data-i18n="exp.prov">Configured switches, prepared Cat 6 network cabling, and installed access points.</p>
         </div>
       </div>
     </div>
@@ -502,8 +208,8 @@
       <div class="skills-group">
         <h3 data-i18n="skills.lang">Languages</h3>
         <div class="chip-row">
-          <span class="chip" data-i18n="skills.langId">Bahasa Indonesia — Native</span>
-          <span class="chip"><span data-i18n="skills.langEn">English — Advanced</span> · <a href="https://drive.google.com/file/d/1dwKgLanRr6qarPIRgHkscmMUbziLhWnz/view?usp=sharing" target="_blank" rel="noopener">TOEIC 765</a></span>
+          <span class="chip" data-i18n="skills.langId">Indonesian (native)</span>
+          <span class="chip"><span data-i18n="skills.langEn">English (TOEIC 765)</span> · <a href="https://drive.google.com/file/d/1dwKgLanRr6qarPIRgHkscmMUbziLhWnz/view?usp=drive_link" target="_blank" rel="noopener noreferrer">TOEIC 765</a></span>
         </div>
       </div>
     </div>
@@ -512,7 +218,7 @@
   <section id="contact">
     <span class="eyebrow" data-i18n="contact.eyebrow">Say hello</span>
     <h2 data-i18n="contact.title">Get in touch</h2>
-    <p data-i18n="contact.body" style="color:var(--ink-soft); max-width:52ch; margin:0 0 26px;">Open to IT support, network operations, and monitoring roles. Reach out any time.</p>
+    <p data-i18n="contact.body" style="color:var(--ink-soft); max-width:52ch; margin:0 0 26px;">For work opportunities or questions about my experience, contact me by email, WhatsApp, or LinkedIn.</p>
     <div class="contact-grid">
       <a class="contact-card" href="mailto:fikri@workmail.com">
         <div class="cc-top">
@@ -521,7 +227,7 @@
           </div>
           <div class="cc-titles">
             <div class="cc-title" data-i18n="contact.emailLabel">Email</div>
-            <div class="cc-subtitle" data-i18n="contact.emailSub">Direct message</div>
+            <div class="cc-subtitle" data-i18n="contact.emailSub">Send me an email</div>
           </div>
           <div class="cc-arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></div>
         </div>
@@ -530,14 +236,14 @@
           <span class="cc-btn" data-i18n="contact.emailBtn">Send Email</span>
         </div>
       </a>
-      <a class="contact-card" href="https://wa.me/628977938318" target="_blank" rel="noopener">
+      <a class="contact-card" href="https://wa.me/628977938318" target="_blank" rel="noopener noreferrer">
         <div class="cc-top">
           <div class="cc-icon whatsapp">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </div>
           <div class="cc-titles">
             <div class="cc-title">WhatsApp</div>
-            <div class="cc-subtitle" data-i18n="contact.waSub">Fast response</div>
+            <div class="cc-subtitle" data-i18n="contact.waSub">Message me on WhatsApp</div>
           </div>
           <div class="cc-arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></div>
         </div>
@@ -546,20 +252,20 @@
           <span class="cc-btn" data-i18n="contact.waBtn">Open Chat</span>
         </div>
       </a>
-      <a class="contact-card" href="https://linkedin.com/in/fikriardiansyah123" target="_blank" rel="noopener">
+      <a class="contact-card" href="https://linkedin.com/in/fikriardiansyah123" target="_blank" rel="noopener noreferrer">
         <div class="cc-top">
           <div class="cc-icon linkedin">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5.001 2.5 2.5 0 0 1 0-5.001zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.9 8.65 21 11.05 21 14.3V21h-4v-6.05c0-1.44-.03-3.3-2.02-3.3-2.02 0-2.33 1.58-2.33 3.2V21H9z"/></svg>
           </div>
           <div class="cc-titles">
             <div class="cc-title">LinkedIn</div>
-            <div class="cc-subtitle" data-i18n="contact.liSub">Professional profile</div>
+            <div class="cc-subtitle" data-i18n="contact.liSub">View my experience</div>
           </div>
           <div class="cc-arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></div>
         </div>
         <div class="cc-bottom">
-          <span class="cc-value">linkedin.com/in/fikriardiansyah123</span>
-          <span class="cc-btn" data-i18n="contact.liBtn">Connect</span>
+          <span class="cc-value">Fikri Ardiansyah</span>
+          <span class="cc-btn" data-i18n="contact.liBtn">View profile</span>
         </div>
       </a>
     </div>
@@ -572,130 +278,7 @@
   <span class="mono" id="clock"></span>
 </footer>
 
-<script>
-  const translations = {
-    en: {
-      "nav.about":"About","nav.experience":"Experience","nav.skills":"Skills","nav.contact":"Contact",
-      "hero.badge":"Available for new roles",
-      "hero.role":"IT Server | Network | Helpdesk Support",
-      "hero.sub":"IT Helpdesk Support skilled in technical troubleshooting, system maintenance, and user assistance. Experienced in fast-paced environments with a focus on efficiency and end-user satisfaction. Skilled in managing and maintaining network infrastructure, as well as providing the much-needed technical support for the company.",
-      "hero.cta1":"View experience","hero.cta2":"Get in touch",
-      "focus.a.label":"Networking","focus.a.sub":"Routing, switching & monitoring",
-      "focus.b.label":"IT Support","focus.b.sub":"Helpdesk & system maintenance",
-      "focus.c.label":"Automation","focus.c.sub":"Ansible & scripted backups",
-      "about.eyebrow":"Profile","about.title":"About",
-      "about.body":"With experience across industries — from real estate to e-commerce logistics — I bring a technical foundation built over three years studying Computer and Network Engineering at vocational school, followed by a degree in Information Technology. I hold certifications as a Linux Administrator, Junior Network Administrator, and IT Support, reflecting my ability to manage and maintain network infrastructure and deliver the technical support companies need.",
-      "edu.eyebrow":"Background","edu.title":"Education",
-      "edu.smk":"Computer and Network Engineering",
-      "edu.poltek":"Information Technology — Informatics Management program",
-      "cert.eyebrow":"Credentials","cert.title":"Certifications","cert.by":"Certified by",
-      "exp.eyebrow":"Track record","exp.title":"Experience","exp.now":"Now","exp.jan2026":"Jan 2026",
-      "exp.jababeka2Role":"IT Server and Network",
-      "exp.jababeka2":"Implementing Ntopng for network traffic monitoring and packet inspection, configuring switch port SPAN across multiple VLANs, and integrating a ClickHouse database for monitoring, alerting, and performance tuning.",
-      "exp.shopee":"Responsible for installation, backup, and recovery of Windows images on company laptops, managing IT tickets, transferring IT assets, and troubleshooting printers (including thermal). Handled remote troubleshooting via BeyondTrust (Bomgar) and monitored network performance with Grafana and Cisco Meraki to support Shopee and Shopee Express warehouse operations across Indonesia.",
-      "exp.jababekaRole":"IT Helpdesk Support & Internet Monitoring Support",
-      "exp.jababeka":"Monitored internet usage with PRTG and produced traffic reports. Configured Mikrotik routers and automated hardening with Ansible on Ubuntu servers. Developed automated backup scheduling using Ansible and cronjob.",
-      "exp.dosenRole":"Assistant English Lecturer",
-      "exp.dosen":"Assessed and managed assignments and midterm evaluations, and conducted student performance evaluations.",
-      "exp.provRole":"Provisioning",
-      "exp.prov":"Configured and set up switches on servers, performed Cat 6 UTP cable crimping, and carried out access point installations.",
-      "skills.eyebrow":"Toolkit","skills.title":"Skills",
-      "skills.software":"Software & tools","skills.hard":"Hard skills","skills.soft":"Soft skills","skills.lang":"Languages",
-      "skills.hard1":"Networking","skills.hard2":"Routing","skills.hard3":"Switching","skills.hard4":"Network monitoring","skills.hard5":"UTP cable crimping","skills.hard6":"Troubleshooting","skills.hard7":"IT administration",
-      "skills.soft1":"Communication","skills.soft2":"Teamwork","skills.soft3":"High initiative",
-      "skills.langId":"Bahasa Indonesia — Native","skills.langEn":"English — Advanced",
-      "contact.eyebrow":"Say hello","contact.title":"Get in touch",
-      "contact.body":"Open to IT support, network operations, and monitoring roles. Reach out any time.",
-      "contact.emailLabel":"Email","contact.phoneLabel":"Phone",
-      "contact.emailSub":"Direct message","contact.emailBtn":"Send Email",
-      "contact.waSub":"Fast response","contact.waBtn":"Open Chat",
-      "contact.liSub":"Professional profile","contact.liBtn":"Connect"
-    },
-    id: {
-      "nav.about":"Tentang","nav.experience":"Pengalaman","nav.skills":"Keahlian","nav.contact":"Kontak",
-      "hero.badge":"Terbuka untuk peluang baru",
-      "hero.role":"IT Server | Jaringan | Helpdesk Support",
-      "hero.sub":"IT Helpdesk Support yang terampil dalam troubleshooting teknis, pemeliharaan sistem, dan bantuan pengguna. Berpengalaman di lingkungan kerja yang serba cepat dengan fokus pada efisiensi dan kepuasan pengguna. Terampil dalam mengelola dan memelihara infrastruktur jaringan, serta memberikan dukungan teknis yang dibutuhkan perusahaan.",
-      "hero.cta1":"Lihat pengalaman","hero.cta2":"Hubungi saya",
-      "focus.a.label":"Jaringan","focus.a.sub":"Routing, switching & monitoring",
-      "focus.b.label":"IT Support","focus.b.sub":"Helpdesk & pemeliharaan sistem",
-      "focus.c.label":"Otomatisasi","focus.c.sub":"Ansible & backup terjadwal",
-      "about.eyebrow":"Profil","about.title":"Tentang Saya",
-      "about.body":"Sebagai seorang IT Helpdesk Support yang berpengalaman di berbagai sektor industri, mulai dari real estate hingga e-commerce (logistik), saya memiliki latar belakang pendidikan selama 3 tahun di SMK dengan jurusan Teknik Komputer dan Jaringan, serta melanjutkan studi di jenjang perguruan tinggi pada jurusan Teknologi Informasi. Saya juga telah memperoleh sertifikasi sebagai Linux Administrator, Junior Network Administrator, dan IT Support. Sertifikasi tersebut mencerminkan kompetensi saya dalam mengelola dan memelihara infrastruktur jaringan, serta memberikan dukungan teknis yang dibutuhkan oleh perusahaan.",
-      "edu.eyebrow":"Latar belakang","edu.title":"Pendidikan",
-      "edu.smk":"Teknik Komputer dan Jaringan",
-      "edu.poltek":"Teknologi Informasi — program studi Manajemen Informatika",
-      "cert.eyebrow":"Sertifikasi","cert.title":"Sertifikasi","cert.by":"Disertifikasi oleh",
-      "exp.eyebrow":"Rekam jejak","exp.title":"Pengalaman Kerja","exp.now":"Sekarang","exp.jan2026":"Jan 2026",
-      "exp.jababeka2Role":"IT Server and Network",
-      "exp.jababeka2":"Mengimplementasikan Ntopng untuk monitoring lalu lintas jaringan dan packet inspection, mengonfigurasi switch port SPAN di berbagai VLAN, serta mengintegrasikan database ClickHouse untuk monitoring, alerting, dan performance tuning.",
-      "exp.shopee":"Bertanggung jawab dalam instalasi, pencadangan, dan pemulihan images Windows pada laptop perusahaan, mengelola tiket IT, mentransfer aset IT, serta melakukan troubleshooting printer (termasuk thermal). Menangani pemecahan masalah jarak jauh menggunakan BeyondTrust (Bomgar) dan memantau kinerja jaringan dengan Grafana dan Cisco Meraki untuk mendukung operasional gudang Shopee dan Shopee Express di seluruh Indonesia.",
-      "exp.jababekaRole":"IT Helpdesk Support & Internet Monitoring Support",
-      "exp.jababeka":"Memantau penggunaan internet dengan PRTG, membuat laporan lalu lintas. Mengonfigurasi router Mikrotik dan mengotomatisasi hardening dengan Ansible di server Ubuntu. Mengembangkan penjadwalan backup otomatis menggunakan Ansible dan cronjob.",
-      "exp.dosenRole":"Asisten Dosen Bahasa Inggris",
-      "exp.dosen":"Melakukan penilaian, mengelola nilai tugas dan UTS serta melakukan evaluasi nilai terhadap mahasiswa.",
-      "exp.provRole":"Provisioning",
-      "exp.prov":"Mengatur dan mengkonfigurasi switch di server, melakukan krimping pada kabel UTP Cat 6, dan melakukan pemasangan AP.",
-      "skills.eyebrow":"Perangkat","skills.title":"Keahlian",
-      "skills.software":"Software & tools","skills.hard":"Hard skills","skills.soft":"Soft skills","skills.lang":"Bahasa",
-      "skills.hard1":"Networking","skills.hard2":"Routing","skills.hard3":"Switching","skills.hard4":"Network monitoring","skills.hard5":"Crimping kabel UTP","skills.hard6":"Troubleshooting","skills.hard7":"Administrasi IT",
-      "skills.soft1":"Komunikasi","skills.soft2":"Kerja sama tim","skills.soft3":"Inisiatif tinggi",
-      "skills.langId":"Bahasa Indonesia — Native","skills.langEn":"Bahasa Inggris — Advanced",
-      "contact.eyebrow":"Sapa saya","contact.title":"Hubungi Saya",
-      "contact.body":"Terbuka untuk peran IT support, network operations, dan monitoring. Hubungi saya kapan saja.",
-      "contact.emailLabel":"Email","contact.phoneLabel":"Telepon",
-      "contact.emailSub":"Pesan langsung","contact.emailBtn":"Kirim Email",
-      "contact.waSub":"Respon cepat","contact.waBtn":"Buka Chat",
-      "contact.liSub":"Profil profesional","contact.liBtn":"Hubungkan"
-    }
-  };
-
-  const root = document.documentElement;
-  const langBtn = document.getElementById('langToggle');
-  const themeBtn = document.getElementById('themeToggle');
-
-  function applyLang(lang){
-    root.setAttribute('lang', lang);
-    root.setAttribute('data-lang', lang);
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if(translations[lang][key] !== undefined){
-        el.textContent = translations[lang][key];
-      }
-    });
-    langBtn.setAttribute('aria-checked', lang === 'id');
-    localStorage.setItem('lang', lang);
-  }
-
-  function applyTheme(theme){
-    root.setAttribute('data-theme', theme);
-    themeBtn.setAttribute('aria-checked', theme === 'light');
-    localStorage.setItem('theme', theme);
-  }
-
-  langBtn.addEventListener('click', () => {
-    const current = root.getAttribute('data-lang');
-    applyLang(current === 'en' ? 'id' : 'en');
-  });
-
-  themeBtn.addEventListener('click', () => {
-    const current = root.getAttribute('data-theme');
-    applyTheme(current === 'dark' ? 'light' : 'dark');
-  });
-
-  const savedLang = localStorage.getItem('lang') || 'en';
-  const savedTheme = localStorage.getItem('theme') || 'dark';
-  applyLang(savedLang);
-  applyTheme(savedTheme);
-
-  const clock = document.getElementById('clock');
-  function tick(){
-    const now = new Date();
-    clock.textContent = now.toLocaleString('en-GB', { hour12:false });
-  }
-  tick();
-  setInterval(tick, 1000);
-</script>
+<script src="./script.js" defer></script>
 
 </body>
 </html>
