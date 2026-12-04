@@ -292,6 +292,27 @@
     display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
   }
 
+/* Real photography: personal introduction, education, and work context. */
+.hero-intro { display:grid; grid-template-columns:minmax(0,1fr) 210px; gap:32px; align-items:center; margin-bottom:36px; }
+.hero-copy { min-width:0; }
+.hero-intro .hero-actions { margin-bottom:0; }
+.profile-photo { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:50%; border:4px solid var(--panel); box-shadow:0 0 0 1px var(--panel-border); }
+.hero h1 { font-size:clamp(36px,4.5vw,50px); }
+#education > .panel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; padding:24px; }
+.edu-item, .edu-item:first-of-type { display:flex; flex-direction:column; gap:14px; border:0; padding:0; min-width:0; }
+.edu-item > div:last-child { display:flex; flex-direction:column; }
+.edu-year { align-self:flex-start; }
+.education-photo { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:var(--radius-sm); margin-bottom:18px; }
+.experience-photo { margin:20px 0 0; max-width:540px; }
+.experience-photo img { display:block; width:100%; height:auto; max-height:390px; object-fit:contain; object-position:left; border-radius:var(--radius-sm); }
+.experience-photo figcaption { font-size:12px; color:var(--ink-soft); margin-top:9px; }
+@media(max-width:600px) {
+  .hero-intro { grid-template-columns:1fr; gap:26px; }
+  .profile-photo { grid-row:1; width:156px; }
+  #education > .panel { grid-template-columns:1fr; gap:32px; }
+  .switch { min-height:44px; }
+}
+
 /* Link affordances apply to mouse, keyboard, and touch navigation. */
 a:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
 .cert-item { text-decoration:none; cursor:pointer; transition:transform .2s var(--ease),border-color .2s,background .2s; }
